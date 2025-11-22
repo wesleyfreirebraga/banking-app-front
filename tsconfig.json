@@ -2,6 +2,12 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    "baseUrl": "./", // Garante que caminhos absolutos funcionem
+    "paths": {
+      // Cria um alias para a pasta 'app'
+      "@core/*": ["src/app/core/*"], 
+      "@app/*": ["src/app/*"] // <--- Sugiro este para tudo
+    },
     "outDir": "./dist/out-tsc",
     "strict": true,
     "noImplicitOverride": true,

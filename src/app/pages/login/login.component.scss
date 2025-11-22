@@ -1,0 +1,39 @@
+/* ARQUIVO: src/app/pages/login/login.component.scss */
+
+.login-page {
+    // Garante que o contêiner de login ocupe toda a altura da tela
+    min-height: 100vh;
+    width: 100%;
+    
+    // Fundo em gradiente verde/azul (Estilo moderno de banco)
+    background: linear-gradient(135deg, #4CAF50 0%, #009688 100%);
+    
+    // Centraliza o conteúdo (usando Flexbox)
+    display: flex;
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center;     /* Centraliza verticalmente */
+}
+
+.login-card {
+    background-color: white;
+    padding: 2.5rem; /* Espaçamento interno */
+    
+    // Borda arredondada
+    border-radius: 12px;
+    
+    // Sombra suave para dar profundidade
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    
+    // Limita a largura para que não ocupe a tela toda
+    max-width: 400px;
+    text-align: center;
+}
+
+h2 {
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+p {
+    color: #666;
+}

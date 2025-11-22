@@ -1,0 +1,43 @@
+<div class="p-grid p-m-4">
+    
+    <div class="p-col-12 p-mb-4">
+        <h2>Bem-vindo, {{ userName }}!</h2>
+    </div>
+
+    <div class="p-col-12 p-lg-6 p-mb-4">
+        <p-card header="Saldo Disponível" styleClass="saldo-card">
+            <div class="saldo-valor">R$ 5.420,50</div>
+        </p-card>
+    </div>
+
+    <div class="p-col-12">
+        <h3>Transações Rápidas</h3>
+    </div>
+    
+    <div class="p-col-6 p-md-3">
+        <button pButton 
+                label="Novo Pagamento" 
+                icon="pi pi-credit-card" 
+                class="p-button-success p-button-raised p-button-text p-button-lg"
+                (click)="navigateTo('pagamento')">
+        </button>
+    </div>
+    <div class="p-col-6 p-md-3">
+        <button pButton 
+                label="Extrato" 
+                icon="pi pi-list" 
+                class="p-button-info p-button-raised p-button-text p-button-lg"
+                (click)="navigateTo('extrato')">
+        </button>
+    </div>
+    
+    <div class="p-col-12 p-mt-4 p-text-right">
+        <button pButton 
+                label="Sair" 
+                icon="pi pi-sign-out" 
+                class="p-button-danger p-button-outlined" 
+                (click)="logout()">
+        </button>
+    </div>
+
+</div>
