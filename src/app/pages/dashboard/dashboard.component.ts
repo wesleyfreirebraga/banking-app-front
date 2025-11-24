@@ -4,6 +4,7 @@ import { AuthService } from '../../core/auth.service';
 import { CommonModule } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
+import { DashboardService } from '../../core/services/dashboard.service';
 
 interface KeycloakClaims {
   preferred_username: string;
@@ -22,40 +23,72 @@ interface KeycloakClaims {
 })
 export class DashboardComponent implements OnInit {
 private authService = inject(AuthService);
+private dashboardService = inject(DashboardService);
 private router = inject(Router);
+
 // Exibindo dados do usuário logado
-  userName: string = '';
-  currentBalance: number = 0;
+// Variáveis para o template (inicializadas com valores seguros)
+public balance: number | null = null;
+  public transactions: any[] = [];
+  public isLoading: boolean = true;
+  public balanceVisible: boolean = true; // Estado para ocultar/mostrar saldo
+ 
 
   constructor() {
- // 1. Usa o NOVO método público do serviço: .username
-    this.userName = this.authService.username; 
+
   }
+
   ngOnInit(): void {
-    this.loadUserData();
-    // Exemplo: Simular carregamento do saldo real
-    this.currentBalance = 5420.50; 
+    this.loadDashboardData();
   }
 
-  loadUserData(): void {
-    // 1. Obtém os claims e faz um Type Assertion para a interface
-    const claims = this.authService.getIdentityClaims() as KeycloakClaims | null;
+/**
+   * Carrega o saldo e as transações ao iniciar o componente.
+   */
+  async loadDashboardData(): Promise<void> {
+    this.isLoading = true;
+    try {
+      // Obtém o saldo e armazena na variável 'balance'
+      this.balance = await this.dashboardService.getAccountBalance();
+      
+      // Obtém as transações
+      this.transactions = await this.dashboardService.getRecentTransactions();
 
-    // 2. Verifica se o objeto existe E se a propriedade existe
-    if (claims && claims.preferred_username) {
-      // TypeScript agora sabe que preferred_username existe
-      this.userName = claims.preferred_username;
-    } else {
-      this.userName = 'Cliente';
+    } catch (error) {
+      console.error('Erro ao carregar dados do dashboard:', error);
+      // Aqui você trataria o erro (ex: exibir mensagem ou redirecionar para tela de erro)
+      this.balance = 0;
+      this.transactions = [];
+    } finally {
+      this.isLoading = false;
     }
   }
-
-  navigateTo(route: string): void {
-    console.log(`Navegando para: /${route}`);
-    this.router.navigate([`/${route}`]);
+  /**
+   * Alterna a visibilidade do saldo (para a função do botão 👁️).
+   */
+  public toggleVisibility(): void {
+    this.balanceVisible = !this.balanceVisible;
+  }
+  
+  /**
+   * Função genérica para navegação das ações (Adicionar, Sacar, etc.).
+   */
+  public navigateToAction(action: string): void {
+    // Aqui você implementaria a lógica de navegação real:
+    // Ex: this.router.navigate(['/transacoes/adicionar']);
+    console.log(`Ação solicitada: ${action}. Implementar navegação real.`);
   }
 
-  logout() {
-    this.authService.logout(); // Redireciona para o Keycloak para fazer logout
+  // Métodos de ação para os cards
+  public addFunds(): void {
+    this.navigateToAction('Adicionar');
+  }
+
+  public withdraw(): void {
+    this.navigateToAction('Sacar');
+  }
+
+  public payBill(): void {
+    this.navigateToAction('Pagar Conta');
   }
 }
